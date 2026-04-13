@@ -162,14 +162,22 @@ defmodule Instream.Series do
       def __meta__(:measurement), do: @measurement
       def __meta__(:tags), do: @tags_names
 
-      Module.eval_quoted(__ENV__, [
-        unquote(__MODULE__).__struct_fields__(@fields_struct),
-        unquote(__MODULE__).__struct_tags__(@tags_struct)
-      ])
+      Code.eval_quoted(
+        [
+          unquote(__MODULE__).__struct_fields__(@fields_struct),
+          unquote(__MODULE__).__struct_tags__(@tags_struct)
+        ],
+        [],
+        __ENV__
+      )
 
-      Module.eval_quoted(__ENV__, [
-        unquote(__MODULE__).__struct__(__MODULE__)
-      ])
+      Code.eval_quoted(
+        [
+          unquote(__MODULE__).__struct__(__MODULE__)
+        ],
+        [],
+        __ENV__
+      )
 
       def from_map(data), do: Hydrator.from_map(__MODULE__, data)
       def from_result(data), do: Hydrator.from_result(__MODULE__, data)
